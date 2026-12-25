@@ -3,13 +3,18 @@ on: workflow_dispatch
 jobs:
   render:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "Calvin Roblox"
     steps:
       - uses: actions/checkout@v4
       - name: Extract zip
+        working-directory: .
         run: |
           unzip -o "Calvin Roblox (1).zip"
-          ls -la
-          cat package.json
+          ls -la "Calvin Roblox"
+          ls -la "Calvin Roblox/src"
+          cat "Calvin Roblox/package.json"
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -18,7 +23,8 @@ jobs:
         run: |
           mkdir -p out
           npm run render || npx remotion render src/index.ts --output=out/video.mp4
+          ls -la out
       - uses: actions/upload-artifact@v4
         with:
           name: video
-          path: out/
+          path: "Calvin Roblox/out/"
