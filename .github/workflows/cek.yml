@@ -7,5 +7,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          unzip -o "Calvin Roblox.zip"
+          ls -la
+          unzip -o *.zip
           grep -R -n -i -E "subtitle|dialog|text:|line|calvin|ibu" "Calvin Roblox/src" | head -n 200
