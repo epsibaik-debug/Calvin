@@ -10,3 +10,4 @@ jobs:
           ls -la
           unzip -o *.zip
           grep -R -n -i -E "subtitle|dialog|text:|line|calvin|ibu" "Calvin Roblox/src" | head -n 200
+          grep -R -n -i -E "title|judul" "Calvin Roblox/src" || true
