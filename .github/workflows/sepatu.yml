@@ -1,0 +1,48 @@
+name: sepatu
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  ubah:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - << 'PY'
+          import pathlib
+          ganti = [
+          ("Bayanganku... kenapa nggak ada?", "Halo, aku Calvin. Ini sepatuku yang robek."),
+          ("Aku nggak lihat bayanganku...", "Haha! Sepatu Calvin robek! Minggir!"),
+          ("Halo? Bayanganku... kamu di mana?", "Setiap hari aku diejek... aku harus berani."),
+          ("Aku di sini! Di belakangmu!", "Cukup, Dika! Jangan ejek aku lagi!"),
+          ("Hore! Bayanganku balik lagi!", "Calvin hebat! Berani membela diri!"),
+          ("Bayangan selalu ada kalau ada cahaya.", "Sekarang kita main bareng, ya!"),
+          ("Halo bayanganku! Aku nggak takut lagi!", "Terima kasih, Raka! Aku nggak takut lagi!"),
+          ("Jangan takut sama bayanganmu ya!", "Jangan mengejek teman ya!"),
+          ("🔍 Calvin mencari", "💪 Calvin berani"),
+          ("👋 Halo bayangan!", "✋ Cukup, Dika!"),
+          ("🎉 Bayangan kembali!", "🎉 Raka datang!"),
+          ("Halo... bayanganku... kenapa nggak ada?", "Halo, aku Calvin. Ini sepatuku yang robek."),
+          ("Aku nggak lihat bayanganku... ke mana ya?", "Haha! Sepatu Calvin robek! Minggir!"),
+          ("Halo? Bayanganku... kamu di mana?", "Setiap hari aku diejek... aku harus berani."),
+          ("Aku di sini! Di belakangmu! Aku selalu ikut kamu!", "Cukup, Dika! Jangan ejek aku lagi!"),
+          ("Hore! Bayanganku balik lagi! Aku senang!", "Calvin hebat! Berani membela diri!"),
+          ("Bayangan selalu ada kalau ada cahaya. Jangan takut ya!", "Sekarang kita main bareng, ya!"),
+          ("Halo bayanganku! Aku nggak takut lagi!", "Terima kasih, Raka! Aku nggak takut lagi!"),
+          ("Tamat! Jangan takut sama bayanganmu ya!", "Tamat! Jangan mengejek teman ya!"),
+          (" && node tools/make_voice.mjs", ""),
+          ]
+          for nama in ["bayangan.tsx", ".github/workflows/render.yml"]:
+              p = pathlib.Path(nama)
+              s = p.read_text()
+              for lama, anyar in ganti:
+                  if lama in s:
+                      s = s.replace(lama, anyar)
+                      print("kaganti:", lama)
+              p.write_text(s)
+          PY
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add bayangan.tsx .github/workflows/render.yml
+          git commit -m "carita sepatu" || echo "teu aya nu robah"
+          git push
