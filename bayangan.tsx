@@ -78,4 +78,19 @@ const Scene2 = () => { const f = useCurrentFrame(); return (<AbsoluteFill><Ruang
 const Scene3 = () => { const f = useCurrentFrame(); return (<AbsoluteFill><Ruangan papan /><Calvin x={320} y={560} arm={f > 150 ? -45 : 0} mouth={f > 150 ? "o" : "-"} /><Subtitle name="Calvin" text="Setiap hari aku diejek. Aku harus berani." /></AbsoluteFill>); };
 const Scene4 = () => { const f = useCurrentFrame(); const jump = f > 200 ? Math.sin(interpolate(f, [200, 245], [0, Math.PI], clamp)) * 70 : 0; return (<AbsoluteFill><Ruangan papan />{f >= 200 && <Raka x={40} y={560} arm={-55} />}<Calvin x={380} y={560 - jump} arm={-50} /><Dika x={720} y={560} scale={2.0} mouth="-" /><Subtitle name={f < 200 ? "Calvin" : "Raka"} text={f < 200 ? "Cukup, Dika! Jangan ejek aku lagi!" : "Calvin hebat! Berani membela diri!"} /></AbsoluteFill>); };
 const Scene5 = () => { const f = useCurrentFrame(); const j = f > 200 ? Math.abs(Math.sin(f / 6)) * 30 : 0; return (<AbsoluteFill><Ruangan papan /><Calvin x={90} y={560} mouth="o" /><Raka x={580} y={560 - j} arm={-55} /><Subtitle name={f < 130 ? "Raka" : "Calvin"} text={f < 130 ? "Sekarang kita main bareng, ya!" : "Terima kasih, Raka! Aku nggak takut lagi!"} /></AbsoluteFill>); };
+const Suara = ({ from, file }: { from: number; file: string }) => (<Sequence from={from}><Audio src={staticFile(file)} /></Sequence>);
+const BayanganCalvin = () => (
+  <AbsoluteFill style={{ background: "#e8dcc3" }}>
+    <Sequence from={0} durationInFrames={300}><Scene1 /></Sequence>
+    <Sequence from={300} durationInFrames={300}><Scene2 /></Sequence>
+    <Sequence from={600} durationInFrames={300}><Scene3 /></Sequence>
+    <Sequence from={900} durationInFrames={300}><Scene4 /></Sequence>
+    <Sequence from={1200} durationInFrames={300}><Scene5 /></Sequence>
+    <Sequence from={1500} durationInFrames={300}><Scene6 /></Sequence>
+    <Suara from={165} file="suara1.mp3" /><Suara from={310} file="suara2.mp3" /><Suara from={610} file="suara3.mp3" /><Suara from={910} file="suara4.mp3" />
+    <Suara from={1110} file="suara5.mp3" /><Suara from={1210} file="suara6.mp3" /><Suara from={1340} file="suara7.mp3" /><Suara from={1510} file="suara8.mp3" />
+  </AbsoluteFill>
+);
+const Root = () => (<Composition id="Bayangan" component={BayanganCalvin} durationInFrames={1800} fps={30} width={1080} height={1920} />);
+registerRoot(Root);
 const Scene6 = () => { const f = useCurrentFrame(); const x = interpolate(f, [0, 260], [40, 180], clamp); const dark = interpolate(f, [235, 300], [0, 0.72], clamp); return (<AbsoluteFill><Ruangan /><Calvin x={x} y={560} run={f / 3.4} mouth="-" /><Raka x={x + 430} y={560} run={f
