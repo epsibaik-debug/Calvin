@@ -23,7 +23,7 @@ jobs:
       - name: Render video
         run: |
           mkdir -p out
-          xvfb-run -a npx remotion render Kiko out/video.mp4 --gl=angle-egl
+                    cp ../bayangan.tsx src/bayangan.tsx && mkdir -p public && pip install -q edge-tts && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Loh, bayanganku kok ketinggalan?" --write-media public/suara1.mp3 && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Hei! Balik! Itu bayanganku!" --write-media public/suara2.mp3 && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Jangan ganti-ganti gitu dong!" --write-media public/suara3.mp3 && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Aku nggak lihat, aku nggak lihat" --write-media public/suara4.mp3 && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Kena!" --write-media public/suara5.mp3 && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Oh, kamu kepanasan tiap hari ya?" --write-media public/suara6.mp3 && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Nah, sekarang adem kan?" --write-media public/suara7.mp3 && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Mulai sekarang kita jalan bareng ya" --write-media public/suara8.mp3 && xvfb-run -a npx remotion render --entry-point=src/bayangan.tsx Bayangan out/video.mp4 --codec=h264 --overwrite
       - uses: actions/upload-artifact@v4
         with:
           name: video
