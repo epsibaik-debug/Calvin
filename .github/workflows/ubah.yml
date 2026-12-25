@@ -1,0 +1,76 @@
+name: Ubah Cerita
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  ubah:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o "Calvin Roblox (1).zip"
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("Calvin Roblox/src/timing.json")
+          d = json.loads(p.read_text())
+          d["lines"] = [
+           {"start":1,"end":4,"speaker":"CALVIN","text":"Halo, namaku Calvin. Di sekolah, aku selalu dibully."},
+           {"start":5.5,"end":8.8,"speaker":"DIKA","text":"Hei Calvin! Sepatumu jelek banget, hahaha!"},
+           {"start":12,"end":16.5,"speaker":"DIKA","text":"Minggir! Ini tempat dudukku!"},
+           {"start":19,"end":24,"speaker":"CALVIN","text":"Setiap hari aku diam saja..."},
+           {"start":26,"end":29,"speaker":"DIKA","text":"Berani-beraninya kamu menatapku?!"},
+           {"start":31,"end":35,"speaker":"CALVIN","text":"Cukup, Dika! Aku nggak takut lagi!"},
+           {"start":37,"end":42,"speaker":"CALVIN","text":"Rasakan ini!"},
+           {"start":44,"end":48,"speaker":"DIKA","text":"Aduh... ampun, Calvin. Maafin aku..."},
+           {"start":49.5,"end":54,"speaker":"RAKA","text":"Calvin hebat! Akhirnya Dika kapok!"},
+           {"start":55,"end":58.4,"speaker":"CALVIN","text":"Hari ini, aku bukan Calvin yang dulu lagi."}]
+          p.write_text(json.dumps(d, ensure_ascii=False, indent=1))
+          f = pathlib.Path("Calvin Roblox/src/Film.tsx")
+          s = f.read_text()
+          s = s.replace("<Human woman", "<Human man")
+          s = s.replace("talk('BU SEKAR')", "(talk('DIKA') || talk('RAKA'))")
+          s = s.replace("cap.speaker === 'BU SEKAR' ? '#e0608f' : '#2f78e0'", "cap.speaker === 'DIKA' ? '#e0608f' : cap.speaker === 'RAKA' ? '#2e9e5b' : '#2f78e0'")
+          s = s.replace("{cap.speaker === 'BU SEKAR' ? 'Bu Sekar' : 'Calvin'}", "{cap.speaker === 'DIKA' ? 'Dika' : cap.speaker === 'RAKA' ? 'Raka' : 'Calvin'}")
+          s = s.replace("<div>PENGIRIM: <span style={{color: '#c0392b'}}>— kosong —</span></div>", "<div>CALVIN BANGKIT!</div>")
+          s = s.replace("{t > 55 && <div>PENERIMA: Rumah Calvin</div>}", "{t > 55 && <div>DI SEKOLAH</div>}")
+          f.write_text(s)
+          shots = r'''
+          export type V3 = [number, number, number];
+          const ease = (t: number, a: number, b: number) => { const k = Math.min(1, Math.max(0, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
+          export const CUTS = [0, 5, 11, 18, 25, 30.2, 36, 43, 48.8, 54.5, 60];
+          type Person = {pos: V3; turn: number; step: number; color: string; woman?: boolean; arm: number};
+          export function shot(t: number) {
+            const i = Math.max(0, CUTS.findIndex((c) => t < c) - 1);
+            const k = ease(t, CUTS[i], CUTS[i + 1]);
+            const s = {set: 'kampung' as 'kampung' | 'door' | 'city' | 'home' | 'night', cam: [0, 1.6, 5] as V3, look: [0, 1.4, 0] as V3,
+              dimas: [0, 0, 0] as V3, turn: 0, step: 0, ride: false, bike: null as V3 | null, people: [] as Person[],
+              ibu: null as V3 | null, ibuTurn: 0, hold: '' as '' | 'parcel' | 'jar', wave: false, brow: 0, tilt: 0, smile: true, wide: 0, card: 0};
+            const frame = (d: number, y: number, x = 0) => { s.look = [x, y, 0]; s.cam = [x, y + 0.2 + (s.set === 'home' ? 0 : d * 0.1), d * (1 - 0.08 * k)]; };
+            if (i === 0) { const x = -1.6 + t * 0.35; s.dimas = [x, 0, 0]; s.turn = 0.6; s.step = Math.sin(t * 7); s.smile = false; s.tilt = -0.15; frame(6, 1.3, x); }
+            if (i === 1) { s.dimas = [-0.55, 0, 0]; s.turn = 0.5; s.smile = false; s.tilt = -0.2; s.ibu = [0.6, 0, -0.1]; s.ibuTurn = -0.5; frame(5, 1.4); }
+            if (i === 2) { s.set = 'home'; s.dimas = [-0.6, 0, 0.2]; s.turn = 0.4; s.smile = false; s.ibu = [0.45, 0, -0.1]; s.ibuTurn = -0.4; frame(5, 1.4); }
+            if (i === 3) { s.set = 'city'; s.smile = false; s.brow = 0.2; s.tilt = -0.2;
+              const u = t - 18;
+              s.people = ['#e07a5f', '#81b29a', '#f2cc8f', '#6d597a'].map((color, n) => { const dir = n % 2 ? -1 : 1;
+                return {pos: [dir * (-3 + n * 0.5 + u * 0.75), 0, [-1.1, -1.8, -2.6, 0.9][n]] as V3, turn: dir * Math.PI / 2, step: Math.sin(t * 8 + n), color, woman: n === 2, arm: 0}; });
+              frame(6, 1.35); }
+            if (i === 4) { s.set = 'home'; s.dimas = [-0.5, 0, 0.2]; s.turn = 0.4; s.smile = false; s.brow = 0.5; s.ibu = [0.35, 0, -0.1]; s.ibuTurn = -0.4; frame(4.2, 1.5, 0.2); }
+            if (i === 5) { s.set = 'home'; s.dimas = [-0.2, 0, 0.2]; s.turn = 0.3; s.smile = false; s.brow = 1; s.wide = 0.3; s.ibu = [0.7, 0, -0.1]; s.ibuTurn = -0.5; frame(4.5, 1.45); }
+            if (i === 6) { const hit = ease(t, 38, 38.6); s.dimas = [-0.3 + hit * 0.4, 0, 0]; s.turn = 0.7; s.smile = false; s.brow = 1; s.wave = t > 37.5 && t < 39; s.step = Math.sin(t * 10);
+              s.ibu = [0.55 + hit * 0.9, -hit * 0.35, -0.1]; s.ibuTurn = -0.5 + hit * 2.5; frame(5.5, 1.3); }
+            if (i === 7) { s.dimas = [-0.4, 0, 0]; s.turn = 0.5; s.brow = 0.6; s.ibu = [0.8, -0.35, -0.1]; s.ibuTurn = 2; frame(5, 1.25); }
+            if (i === 8) { s.dimas = [-0.45, 0, 0]; s.turn = 0.4; s.wave = true; s.ibu = [0.6, 0, -0.1]; s.ibuTurn = -0.4; frame(5, 1.4); }
+            if (i === 9) { s.dimas = [0, 0, 0]; s.turn = 0; s.wave = true; s.card = ease(t, 55, 55.5) * (1 - ease(t, 57.5, 58)); frame(4.5, 1.5); }
+            return s;
+          }
+          '''
+          pathlib.Path("Calvin Roblox/src/shots.ts").write_text(shots)
+          print("beres")
+          PY
+          cd "Calvin Roblox" && zip -qr ../baru.zip . && cd ..
+          mv baru.zip "Calvin Roblox (1).zip"
+          git config user.name epsibaik-debug
+          git config user.email epsibaik-debug@users.noreply.github.com
+          git add "Calvin Roblox (1).zip"
+          git commit -m "Ganti cerita Calvin dibully"
+          git push
