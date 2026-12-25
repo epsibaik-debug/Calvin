@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 20
       - run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libegl1 mesa-utils
-      - run: npm install --legacy-peer-deps
+      - run: npm install --legacy-peer-deps  && node tools/make_voice.mjs
       - name: Render video
         run: |
           mkdir -p out
