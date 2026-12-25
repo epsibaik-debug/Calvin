@@ -18,11 +18,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libegl1-mesa mesa-utils
       - run: npm install --legacy-peer-deps
       - name: Render video
         run: |
           mkdir -p out
-          npx remotion render Kiko out/video.mp4 --gl=swiftshader
+          xvfb-run -a npx remotion render Kiko out/video.mp4 --gl=angle-egl
       - uses: actions/upload-artifact@v4
         with:
           name: video
