@@ -12,3 +12,4 @@ jobs:
           grep -R -n -i -E "subtitle|dialog|text:|line|calvin|ibu" "Calvin Roblox/src" | head -n 200
           sed -n '60,80p' "Calvin Roblox/src/Film.tsx"
           grep -R -n -i -E "title|judul" "Calvin Roblox/src" || true
+          cat "Calvin Roblox/src/shots.ts"
