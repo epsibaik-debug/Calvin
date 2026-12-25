@@ -22,8 +22,7 @@ jobs:
       - name: Render video
         run: |
           mkdir -p out
-          npm run render || npx remotion render src/index.ts --output=out/video.mp4
-          ls -la out
+          npx remotion render src/index.ts Kiko out/video.mp4 --gl=angle
       - uses: actions/upload-artifact@v4
         with:
           name: video
