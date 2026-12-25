@@ -93,4 +93,12 @@ const BayanganCalvin = () => (
 );
 const Root = () => (<Composition id="Bayangan" component={BayanganCalvin} durationInFrames={1800} fps={30} width={1080} height={1920} />);
 registerRoot(Root);
-const Scene6 = () => { const f = useCurrentFrame(); const x = interpolate(f, [0, 260], [40, 180], clamp); const dark = interpolate(f, [235, 300], [0, 0.72], clamp); return (<AbsoluteFill><Ruangan /><Calvin x={x} y={560} run={f / 3.4} mouth="-" /><Raka x={x + 430} y={560} run={f
+const Scene6 = () => {
+  const f = useCurrentFrame();
+  const x = interpolate(f, [0, 260], [40, 180], clamp);
+  return (<AbsoluteFill><Ruangan />
+    <Calvin x={x} y={560} run={f / 3.4} mouth="-" />
+    <Raka x={x + 430} y={560} run={f / 3.4} />
+    <Subtitle name="Calvin" text="Mulai sekarang kita jalan bareng ya." />
+  </AbsoluteFill>);
+};
