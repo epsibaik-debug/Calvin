@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          unzip -o "Calvin Roblox (1).zip"
+          mkdir -p "Calvin Roblox" && unzip -o "Calvin Roblox (1).zip" -d "Calvin Roblox"
           python3 - <<'PY'
           import json, pathlib
           p = pathlib.Path("Calvin Roblox/src/timing.json")
