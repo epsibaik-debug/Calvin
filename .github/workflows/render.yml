@@ -13,17 +13,26 @@ jobs:
         run: |
           unzip -o "Calvin Roblox (1).zip"
           ls -la "Calvin Roblox"
-          ls -la "Calvin Roblox/src"
-          cat "Calvin Roblox/package.json"
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libegl1 mesa-utils
-      - run: npm install --legacy-peer-deps  && node tools/make_voice.mjs
+      - run: npm install --legacy-peer-deps
       - name: Render video
         run: |
           mkdir -p out
-                    cp ../bayangan.tsx src/bayangan.tsx && mkdir -p public && pip install -q edge-tts && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Loh, bayanganku kok ketinggalan?" --write-media public/suara1.mp3 && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Hei! Balik! Itu bayanganku!" --write-media public/suara2.mp3 && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Jangan ganti-ganti gitu dong!" --write-media public/suara3.mp3 && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Aku nggak lihat, aku nggak lihat" --write-media public/suara4.mp3 && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Kena!" --write-media public/suara5.mp3 && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Oh, kamu kepanasan tiap hari ya?" --write-media public/suara6.mp3 && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Nah, sekarang adem kan?" --write-media public/suara7.mp3 && edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Mulai sekarang kita jalan bareng ya" --write-media public/suara8.mp3 && xvfb-run -a npx remotion render src/bayangan.tsx Bayangan out/video.mp4 --codec=h264 --overwrite
+          cp ../bayangan.tsx src/bayangan.tsx
+          mkdir -p public
+          pip install -q edge-tts
+          edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Halo, aku Calvin. Ini sepatuku yang robek." --write-media public/suara1.mp3
+          edge-tts --voice id-ID-ArdiNeural --pitch=+20Hz --rate=+8% --text "Haha! Sepatu Calvin robek! Minggir!" --write-media public/suara2.mp3
+          edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Setiap hari aku diejek. Aku harus berani." --write-media public/suara3.mp3
+          edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Cukup, Dika! Jangan ejek aku lagi!" --write-media public/suara4.mp3
+          edge-tts --voice id-ID-ArdiNeural --pitch=+40Hz --rate=+8% --text "Calvin hebat! Berani membela diri!" --write-media public/suara5.mp3
+          edge-tts --voice id-ID-ArdiNeural --pitch=+40Hz --rate=+8% --text "Sekarang kita main bareng, ya!" --write-media public/suara6.mp3
+          edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Terima kasih, Raka! Aku nggak takut lagi!" --write-media public/suara7.mp3
+          edge-tts --voice id-ID-ArdiNeural --pitch=+60Hz --rate=+8% --text "Mulai sekarang kita jalan bareng ya" --write-media public/suara8.mp3
+          xvfb-run -a npx remotion render src/bayangan.tsx Bayangan out/video.mp4 --codec=h264 --overwrite
       - uses: actions/upload-artifact@v4
         with:
           name: video
